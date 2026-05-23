@@ -8,8 +8,20 @@
       }
     }
   },
-  "extensionBundle": {
-    "id": "Microsoft.Azure.Functions.ExtensionBundle",
-    "version": "[4.*, 5.0.0)"
-  }
+  "extensions": {
+    "blobs": {
+      "maxDegreeOfParallelism": 4
+    },
+    "eventGrid": {
+      "maxEventDeliveryCount": 10,
+      "eventDeliveryTimeout": "PT10M"
+    }
+  },
+  "retry": {
+    "strategy": "exponentialBackoff",
+    "maxRetryCount": 5,
+    "minimumInterval": "00:00:10",
+    "maximumInterval": "00:05:00"
+  },
+  "functionTimeout": "00:05:00"
 }
